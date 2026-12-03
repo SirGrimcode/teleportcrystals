@@ -1,5 +1,6 @@
 package net.example.teleportcrystals.entity;
 
+import net.example.teleportcrystals.ModGameRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -176,6 +177,13 @@ public class SpacialLizard extends Monster {
             double mz = this.getZ() - this.zo;
             boolean moving = (isOnSurface() || getLizardState() == STATE_BURROWED) && (mx * mx + mz * mz) > 1.0E-5;
             this.walkAnimationState.animateWhen(moving, this.tickCount);
+            return;
+        }
+        // Experimental feature: with the game rule off, lizards don't exist (covers the spawn egg,
+        // /summon, and the lizards placed by End Mine structures).
+        if (this.level() instanceof ServerLevel serverLevel
+                && !serverLevel.getGameRules().get(ModGameRules.SPACIAL_LIZARDS)) {
+            this.discard();
             return;
         }
         serverTick();

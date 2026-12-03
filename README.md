@@ -1116,3 +1116,18 @@ sink finish at about 1.5 s and the pose is then held until 3 s.
 - `build.gradle`: the jar now bundles LICENSE, COPYING and NOTICE.
 - On Modrinth, pick license "LGPL-3.0" and fill in the Source link. The LGPL expects
   recipients to be able to get the source, so keep the repository public.
+
+## Round 37: Spacial Lizard is now an experimental, opt-in feature
+
+- New game rule `teleportcrystals:spacial_lizards` (boolean, **default off**), registered with
+  Fabric's `GameRuleBuilder` in `ModGameRules.java`. It shows up as "Spacial Lizards
+  (Experimental)" in the Miscellaneous category of the Edit Game Rules screen when you create a
+  world, and can be changed later with `/gamerule teleportcrystals:spacial_lizards true|false`.
+- While it is off, `SpacialLizard` removes itself on its first server tick. That covers the spawn
+  egg, `/summon`, and the lizards that End Mine structures place; the mines themselves still
+  generate. Turning it off in an existing world removes every lizard.
+- Why a game rule and not the "Experiments" screen: that screen is driven by feature flags,
+  and I could only find a way for mods to add their own flags on NeoForge, not Fabric. A game
+  rule is the closest Fabric-supported equivalent. (It will not mark the world "experimental".)
+- Known rough edge: the spawn egg and its creative-tab entry still exist while the rule is off;
+  using it just produces a lizard that vanishes immediately.

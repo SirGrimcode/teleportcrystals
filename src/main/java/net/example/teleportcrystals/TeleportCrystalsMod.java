@@ -15,6 +15,7 @@ public class TeleportCrystalsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModGameRules.init();
         ModItems.init();
         ModEntities.init();
         ModBlocks.init();

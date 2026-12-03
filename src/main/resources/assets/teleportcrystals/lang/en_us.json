@@ -4,5 +4,8 @@
   "block.teleportcrystals.spacial_ore": "Spacial Ore",
   "item.teleportcrystals.spacial_shard": "Spacial Shard",
   "entity.teleportcrystals.spacial_lizard": "Spacial Lizard",
-  "item.teleportcrystals.spacial_lizard_spawn_egg": "Spacial Lizard Spawn Egg"
+  "item.teleportcrystals.spacial_lizard_spawn_egg": "Spacial Lizard Spawn Egg",
+  "teleportcrystals.spacial_lizards": "Spacial Lizards (Experimental)",
+  "gamerule.teleportcrystals.spacial_lizards": "Allows Spacial Lizards to exist: they live in End Mines and can be spawned with their egg. While off, any lizard disappears immediately.",
+  "gamerule.teleportcrystals.spacial_lizards.description": "Allows Spacial Lizards to exist: they live in End Mines and can be spawned with their egg. While off, any lizard disappears immediately."
 }
